@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# zerostudios.de
 
-## Getting Started
+Webseite von **Zero Studios**: ein Onepager (Next.js) unter `/` und daneben die
+Rechtsseiten des Spiels **Closer!** als statische HTML-Dateien in `public/`.
 
-First, run the development server:
+- `app/page.tsx`: Onepager (Hero mit Closer!-Karte, Footer mit Kontakt und Rechtslinks)
+- `app/layout.tsx`: Metadaten, Schrift Fredoka lokal über `next/font/local`
+- `app/globals.css`: Farben und Stile (Tailwind)
+- `app/opengraph-image.tsx`: Vorschaubild für geteilte Links, wird beim Build erzeugt
+- `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`: Rechtsseiten aus dem Spiel-Repo
+
+Kein Tracking, keine Cookies, kein Cookie-Banner, keine Anfragen an fremde Server.
+
+## Lokal starten
+
+Voraussetzung: Node.js 20 oder neuer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # Entwicklung: http://localhost:3000
+npm run lint
+npm run build && npm run start   # Produktionsstand lokal ansehen
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy über Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. vercel.com → Add New → Project → dieses Repo wählen
+2. Next.js wird erkannt, Einstellungen so lassen → Deploy
+3. Settings → Domains: `zerostudios.de` und `www.zerostudios.de` eintragen und die
+   DNS-Einträge, die Vercel anzeigt, beim Registrar setzen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Jeder Push auf `main` wird danach automatisch veröffentlicht.
 
-## Learn More
+## ⚠️ Rechtsseiten: nicht umbenennen, nicht verschieben
 
-To learn more about Next.js, take a look at the following resources:
+Die App Closer! verlinkt fest auf diese zehn URLs. Sie müssen **immer genau so**
+erreichbar bleiben:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+/de/index.html  /de/impressum.html  /de/datenschutz.html  /de/support.html  /de/licenses.html
+/en/index.html  /en/imprint.html    /en/privacy.html      /en/support.html  /en/licenses.html
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Dateien in `public/de/` und `public/en/` nie umbenennen oder verschieben, keine
+  Weiterleitungen oder Rewrites darüberlegen.
+- Impressum und Datenschutz müssen **wortgleich mit den Texten in der App** bleiben.
+  Ändert sich ein Text, an beiden Stellen gleich ändern. Quelle und Ablauf:
+  `docs/website.md` im Repo `zerostudios-hq/closer`.
 
-## Deploy on Vercel
+### Noch offene Platzhalter
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Gelb markiert auf den Seiten, finden mit `grep -rn "{{" public/`. Beim Ersetzen das
+ganze `<span class="ph">…</span>` ersetzen.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Platzhalter | Wo | Wer |
+|---|---|---|
+| `{{ADRESSE}}` | Impressum, Datenschutz (de/en) | Khaled |
+| `{{TELEFON}}` | Impressum (de/en) | Khaled |
+| `{{USTID_ZEILE}}` | Impressum (de/en) | Khaled |
+| `{{APPSTORE_URL}}` | `/de/index.html`, `/en/index.html` | nach dem Release |
+
+Sobald Closer! im App Store ist, auch auf dem Onepager den Link und das offizielle
+Apple-Badge ergänzen (siehe `TODO` in `app/page.tsx`).
