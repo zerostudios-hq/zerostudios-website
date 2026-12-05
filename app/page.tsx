@@ -1,69 +1,118 @@
 import Image from "next/image";
+import Link from "next/link";
+import { cacheLife } from "next/cache";
 
-export default function Home() {
+const EMAIL = "support@zerostudios.de";
+
+// Jahr für das ©. Wird beim Build vorgerendert und täglich neu erzeugt,
+// damit es nach Silvester ohne neuen Deploy stimmt.
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+// Die Rechtsseiten sind statische HTML-Dateien in public/. Deshalb normale <a>-Links,
+// kein next/link. Die Pfade verlinkt die App Closer! fest: nie ändern.
+const legalLinks = [
+  { href: "/de/impressum.html", label: "Impressum", lang: "de" },
+  { href: "/de/datenschutz.html", label: "Datenschutz", lang: "de" },
+  { href: "/en/imprint.html", label: "Imprint", lang: "en" },
+  { href: "/en/privacy.html", label: "Privacy Policy", lang: "en" },
+] as const;
+
+const footerLink = "text-white/80 underline-offset-4 transition-colors hover:text-sun hover:underline";
+const footerHeading = "text-sm font-bold uppercase tracking-[0.18em] text-sun";
+
+export default async function Home() {
+  const year = await getCurrentYear();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <main className="flex min-h-svh flex-col items-center justify-center bg-sky px-6 py-16 text-center">
+        <h1 className="wordmark text-[clamp(4rem,19vw,9.5rem)] leading-[0.95] font-bold tracking-tight text-balance">
+          Zero Studios
+        </h1>
+        <p className="mt-7 text-xl text-ink sm:text-2xl lg:text-[1.75rem]">Small studio. Snappy mobile games.</p>
+
+        {/* TODO: App-Store-Link und offizielles Badge, sobald Closer! live ist */}
+        <section
+          aria-labelledby="closer-title"
+          className="chunky mt-10 flex items-center gap-4 rounded-3xl bg-white py-3 pr-5 pl-3 text-left"
+        >
+          <Image
+            src="/closer-icon.png"
+            alt="Closer! app icon"
+            width={72}
+            height={72}
+            className="size-16 shrink-0 rounded-[22%] sm:size-[72px]"
+          />
+          <div>
+            <p className="text-xs tracking-[0.16em] text-ink/60 uppercase">Our first game</p>
+            <h2 id="closer-title" className="text-2xl leading-tight font-bold">
+              Closer!
+            </h2>
+            <p className="mt-1 inline-block rounded-full bg-sun px-2.5 py-0.5 text-sm font-bold">
+              Coming soon to the App Store
+            </p>
+          </div>
+        </section>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={`mailto:${EMAIL}`} className="chunky rounded-full bg-sun px-5 py-2 font-bold">
+            Say hello
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="/en/support.html" className="chunky rounded-full bg-white px-5 py-2 font-bold">
+            Support
           </a>
         </div>
       </main>
-    </div>
+
+      <footer className="bg-night px-6 pt-14 pb-10 text-white">
+        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="sm:col-span-2 md:col-span-1">
+            <Link href="/" className="text-3xl font-bold text-white">
+              Zero Studios
+            </Link>
+            <p className="mt-3 max-w-xs text-white/70">
+              Zero Studios is an independent mobile game studio from Germany.
+            </p>
+          </div>
+
+          <div>
+            <h2 className={footerHeading}>Contact</h2>
+            <ul className="mt-4 space-y-2">
+              <li>
+                <a href={`mailto:${EMAIL}`} className={footerLink}>
+                  {EMAIL}
+                </a>
+              </li>
+              <li>
+                <a href="/en/support.html" className={footerLink}>
+                  Support
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={footerHeading}>Legal</h2>
+            <ul className="mt-4 space-y-2">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} hrefLang={link.lang} lang={link.lang} className={footerLink}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p className="mx-auto mt-12 max-w-5xl border-t border-white/10 pt-6 text-sm text-white/50">
+          © {year} Zero Studios
+        </p>
+      </footer>
+    </>
   );
 }

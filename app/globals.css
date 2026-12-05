@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Die Rechtsseiten in public/ bringen ihr eigenes style.css mit.
+   Tailwind soll sie nicht nach Klassennamen durchsuchen. */
+@source not "../public";
+
+/* Farben aus Closer!: Himmelblau, Tinte, Sonnengelb */
+@theme {
+  --color-sky: #5ec4f2;
+  --color-sky-deep: #3aa9dc;
+  --color-ink: #2b2d42;
+  --color-night: #1c1d2b;
+  --color-sun: #ffd23f;
+  --color-sun-edge: #e0a800;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-fredoka), ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-night);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Schriftzug: weiß mit Tinten-Kontur und harter Unterkante, wie das Closer!-Logo */
+.wordmark {
+  color: #fff;
+  -webkit-text-stroke: 0.045em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 var(--color-ink);
+}
+
+/* Dicke Knöpfe und Karten wie im Spiel: sinken beim Drücken ein */
+.chunky {
+  border: 3px solid var(--color-ink);
+  border-bottom-width: 6px;
+  transition:
+    transform 80ms ease,
+    border-bottom-width 80ms ease,
+    filter 80ms ease;
+}
+
+a.chunky:hover {
+  filter: brightness(1.05);
+}
+
+a.chunky:active {
+  transform: translateY(3px);
+  border-bottom-width: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chunky {
+    transition: none;
+  }
 }
