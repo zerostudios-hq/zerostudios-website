@@ -1,0 +1,148 @@
+/* Closer! – Webseite. Ein Stylesheet für alle Seiten, im Look des Spiels:
+   Himmelsverlauf, Tinte #2b2d42, weiße Karten mit dicker Unterkante, gelbe Knöpfe, Fredoka.
+   Die Schrift liegt in fonts/ (aus Assets/_Closer/Fonts kopiert), damit kein Aufruf an Google geht. */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/Fredoka-SemiBold.ttf") format("truetype");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/Fredoka-Bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+:root {
+  --sky-top: #5ec4f2;
+  --sky-bottom: #c4f1e4;
+  --ink: #2b2d42;
+  --ink-soft: #4a4d68;
+  --card: #ffffff;
+  --card-edge: #d5dbe6;
+  --yellow: #ffd23f;
+  --yellow-edge: #e0a800;
+  --pink: #ff5d8f;
+  --pink-edge: #c93a68;
+  --mark: #fff1b8;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--sky-top);
+  background-image:
+    radial-gradient(ellipse 60% 18% at 15% 12%, rgba(255,255,255,.55), transparent 70%),
+    radial-gradient(ellipse 50% 14% at 85% 30%, rgba(255,255,255,.45), transparent 70%),
+    radial-gradient(ellipse 55% 16% at 30% 70%, rgba(255,255,255,.35), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+}
+
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--pink-edge); }
+
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* Kopfzeile */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 0 8px;
+}
+.logo {
+  font-weight: 700; font-size: 30px; letter-spacing: .5px; text-decoration: none; color: #fff;
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 var(--ink);
+}
+.logo:hover { color: #fff; }
+.lang {
+  font-size: 15px; font-weight: 700; text-decoration: none;
+  background: var(--card); border-radius: 999px; padding: 6px 14px;
+  border: 2px solid var(--ink); border-bottom-width: 4px;
+}
+
+/* Karten */
+.card {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-bottom-width: 8px;
+  border-radius: var(--radius);
+  padding: 22px 22px 18px;
+  margin: 18px 0;
+}
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: 32px; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 26px 0 6px; }
+h3 { font-size: 18px; margin: 18px 0 4px; }
+p { margin: 0 0 12px; }
+.meta { color: var(--ink-soft); font-size: 15px; }
+.lead { font-size: 19px; }
+
+/* Knöpfe wie im Spiel: dick, sinken beim Drücken ein */
+.btn {
+  display: inline-block;
+  font: inherit; font-weight: 700; font-size: 19px;
+  color: var(--ink); text-decoration: none;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-bottom-width: 7px;
+  border-radius: 18px;
+  padding: 12px 24px;
+  transition: transform .06s ease, border-bottom-width .06s ease;
+}
+.btn:hover { color: var(--ink); filter: brightness(1.04); }
+.btn:active { transform: translateY(4px); border-bottom-width: 3px; }
+.btn.pink { background: var(--pink); color: #fff; }
+
+/* Startseite */
+.hero { text-align: center; padding: 18px 0 4px; }
+.hero h1 {
+  font-size: clamp(52px, 15vw, 88px); color: #fff; margin: 0;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--ink);
+}
+.hero .lead { margin: 12px auto 22px; max-width: 520px; }
+.hero svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto 18px; }
+
+.features { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 0; margin: 18px 0; list-style: none; }
+@media (min-width: 620px) { .features { grid-template-columns: 1fr 1fr; } }
+.features li { margin: 0; }
+.features .card { margin: 0; height: 100%; }
+.features h2 { margin: 0 0 4px; font-size: 19px; }
+.features p { margin: 0; }
+
+/* FAQ */
+details { border-top: 2px dashed var(--card-edge); padding: 12px 0; }
+details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; list-style-position: outside; }
+details p { margin: 8px 0 0; }
+
+/* Platzhalter, die vor dem Livegang ersetzt werden müssen – absichtlich auffällig */
+.ph { background: var(--mark); outline: 2px dashed var(--yellow-edge); border-radius: 4px; padding: 0 3px; font-weight: 700; }
+
+pre {
+  white-space: pre-wrap; word-break: break-word;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f4f6fa; border-radius: 12px; padding: 14px; margin: 12px 0 0;
+}
+
+/* Fußzeile */
+.foot { text-align: center; padding: 10px 0 36px; font-size: 15px; }
+.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 8px; }
+.foot a { font-weight: 700; }
