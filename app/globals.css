@@ -4,66 +4,85 @@
    Tailwind soll sie nicht nach Klassennamen durchsuchen. */
 @source not "../public";
 
-/* Farben aus Closer!: Himmelblau, Tinte, Sonnengelb */
-@theme {
-  --color-sky: #5ec4f2;
-  --color-sky-deep: #3aa9dc;
-  --color-ink: #2b2d42;
-  --color-night: #1c1d2b;
-  --color-sun: #ffd23f;
-  --color-sun-edge: #e0a800;
-}
+/* Schrift: die Systemschrift des Geräts (SF Pro, Segoe UI, Roboto …),
+   Tailwinds Standard für font-sans. Nichts wird geladen. */
 
-@theme inline {
-  --font-sans: var(--font-fredoka), ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+@theme {
+  --color-night: #070a12;
+  --color-deep: #0d1322;
+  --color-ink: #10131d;
+  --color-sky: #4cc3f5;
+  --color-sun: #ffd23f;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
   background-color: var(--color-night);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-/* Schriftzug: weiß mit Tinten-Kontur und harter Unterkante, wie das Closer!-Logo */
-.wordmark {
   color: #fff;
-  -webkit-text-stroke: 0.045em var(--color-ink);
-  paint-order: stroke fill;
-  text-shadow: 0 0.07em 0 var(--color-ink);
 }
 
-/* Dicke Knöpfe und Karten wie im Spiel: sinken beim Drücken ein */
-.chunky {
-  border: 3px solid var(--color-ink);
-  border-bottom-width: 6px;
-  transition:
-    transform 80ms ease,
-    border-bottom-width 80ms ease,
-    filter 80ms ease;
+/* Hero: dunkle Fläche mit zwei Farbschimmern und feinem Raster */
+.hero-bg {
+  background:
+    radial-gradient(55% 45% at 82% 18%, rgb(76 195 245 / 0.32), transparent 70%),
+    radial-gradient(45% 40% at 8% 95%, rgb(255 210 63 / 0.12), transparent 70%),
+    linear-gradient(180deg, #0b1326 0%, var(--color-night) 100%);
 }
 
-a.chunky:hover {
-  filter: brightness(1.05);
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 65% 35%, #000 25%, transparent 75%);
 }
 
-a.chunky:active {
-  transform: translateY(3px);
-  border-bottom-width: 3px;
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-sky) 0%, #bdeeff 55%, var(--color-sun) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bildfläche der Spielkarte in den Farben von Closer! */
+.closer-art {
+  background:
+    radial-gradient(28% 16% at 20% 24%, rgb(255 255 255 / 0.5), transparent 70%),
+    radial-gradient(24% 13% at 82% 74%, rgb(255 255 255 / 0.35), transparent 70%),
+    linear-gradient(160deg, #84d8f8 0%, #4cb8ee 45%, #2f7fd1 100%);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-sun);
+  outline: 2px solid var(--color-sky);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chunky {
-    transition: none;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
