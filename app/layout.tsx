@@ -1,5 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// Fredoka liegt selbst in public/fonts/ (Lizenz: public/fonts/OFL.txt).
+// next/font/local liefert sie von dieser Domain aus, kein Aufruf an Google Fonts.
+const fredoka = localFont({
+  src: [
+    { path: "../public/fonts/Fredoka-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/Fredoka-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-fredoka",
+  display: "swap",
+});
 
 // Favicon: app/icon.svg, Apple-Icon: app/apple-icon.tsx, Vorschaubild: app/opengraph-image.tsx.
 // Next.js bindet alle drei selbst ein.
@@ -29,13 +41,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070a12",
-  colorScheme: "dark",
+  themeColor: "#5ec4f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className={`${fredoka.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
