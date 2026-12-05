@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { CloserLogo, CloserScene, CloserTileArt } from "./closer/art";
+import { CloserTileArt } from "./closer/art";
 import { EMAIL, getCurrentYear, legalLinks, LogoMark } from "./shared";
 
 // Startseite von Zero Studios. Jedes Spiel hat eine eigene Seite mit eigenem Look
@@ -62,37 +61,31 @@ export default async function Home() {
       </header>
 
       <main>
-        <h1 className="sr-only">Zero Studios</h1>
-
-        {/* Aufmacher: das aktuelle Spiel groß */}
-        <section aria-labelledby="featured-title" className="mx-auto max-w-7xl px-3 pt-3 sm:px-8 sm:pt-6">
-          <div className="relative isolate overflow-hidden rounded-2xl">
-            <Image
-              src="/games/closer/sky.png"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1280px) 1216px, 100vw"
-              className="-z-10 object-cover object-[50%_20%]"
-            />
-            <div className="grid items-center gap-6 px-6 pt-10 pb-12 sm:px-12 lg:min-h-[34rem] lg:grid-cols-[1fr_1.15fr] lg:py-14">
-              <CloserScene className="mx-auto w-full max-w-sm lg:order-2 lg:max-w-none" />
-              <div className="text-center text-ink lg:text-left">
-                <p className="font-game text-lg font-bold">Our first game</p>
-                <h2 id="featured-title" className="mt-1">
-                  <CloserLogo className="text-[clamp(4rem,16vw,7.5rem)]" />
-                </h2>
-                <p className="mx-auto mt-5 max-w-md text-lg font-medium lg:mx-0">
-                  A one-thumb arcade game for iPhone. Aim, bounce, and keep the blocks away from the middle.
-                  Coming soon to the App Store.
-                </p>
-                <Link
-                  href="/closer"
-                  className="mt-8 inline-block rounded-md bg-ink px-6 py-3 font-semibold text-white transition-colors hover:bg-night"
-                >
-                  Discover Closer!
-                </Link>
-              </div>
+        {/* Hero: Zero Studios wie ein Startbildschirm. Flach, keine Effekte. */}
+        <section className="border-b border-white/10 px-5 sm:px-8">
+          <div className="mx-auto flex min-h-[calc(80svh-4rem)] max-w-4xl flex-col items-center justify-center py-20 text-center">
+            <span className="grid size-24 rotate-[-6deg] place-items-center rounded-[1.75rem] bg-white shadow-[0_8px_0_var(--color-sun)] sm:size-28">
+              <LogoMark className="size-16 sm:size-20" />
+            </span>
+            <h1 className="mt-10 font-game text-[clamp(3.5rem,15vw,7.5rem)] leading-none font-bold tracking-tight text-white [text-shadow:0_0.06em_0_var(--color-sun)]">
+              Zero Studios
+            </h1>
+            <p className="mt-6 max-w-xl text-xl text-mist sm:text-2xl">
+              Small studio. Snappy mobile games.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a
+                href="#games"
+                className="rounded-md bg-sun px-6 py-3 font-semibold text-ink transition-colors hover:bg-white"
+              >
+                Our games
+              </a>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="rounded-md border border-white/20 px-6 py-3 font-semibold transition-colors hover:bg-white/5"
+              >
+                Contact
+              </a>
             </div>
           </div>
         </section>
@@ -123,33 +116,6 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="support-title" className="border-y border-white/10 bg-panel">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 id="support-title" className="text-2xl font-extrabold sm:text-3xl">
-                Need help with a game?
-              </h2>
-              <p className="mt-2 max-w-xl text-mist">
-                Purchases, bugs or questions: check the answers to common questions or write to us.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/en/support.html"
-                className="rounded-md bg-sun px-5 py-3 font-semibold text-ink transition-colors hover:bg-white"
-              >
-                Support &amp; FAQ
-              </a>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="rounded-md border border-white/20 px-5 py-3 font-semibold transition-colors hover:bg-white/5"
-              >
-                {EMAIL}
-              </a>
-            </div>
-          </div>
         </section>
       </main>
 

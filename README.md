@@ -2,8 +2,8 @@
 
 Webseite von **Zero Studios** (Next.js):
 
-- `/`: Studio-Startseite. Dunkler Rahmen, das aktuelle Spiel groß als Aufmacher,
-  darunter alle Spiele als Kacheln, Support und Footer mit Kontakt und Rechtslinks.
+- `/`: Studio-Startseite. Dunkler Rahmen, oben ein Hero für Zero Studios,
+  darunter alle Spiele als Kacheln und der Footer mit Kontakt, Support und Rechtslinks.
 - `/closer`: eigene Seite für **Closer!** im Look des Spiels.
 - `/de/…`, `/en/…`: Rechtsseiten von Closer! als statische HTML-Dateien in `public/`.
 
@@ -33,7 +33,7 @@ Datenschutz) und was in Deutschland Pflicht ist (Impressum).
 1. Ordner `app/<spiel>/` mit `page.tsx` im eigenen Look anlegen, dazu `art.tsx` mit der
    Kachel-Grafik, `icon.svg`, `apple-icon.png` und `opengraph-image.tsx` (Vorlage: `app/closer/`).
 2. Grafiken nach `public/games/<spiel>/`.
-3. Eintrag in `games` in `app/page.tsx` ergänzen, ggf. den Aufmacher oben auf das neue Spiel umstellen.
+3. Eintrag in `games` in `app/page.tsx` ergänzen. Die Kachel erscheint dann auf der Startseite und im Footer.
 
 ## Lokal starten
 
