@@ -53,7 +53,10 @@ const features = [
     text: "Unlock new ball designs by playing, a few are for sale. Looks only, no advantage.",
     sprites: ["balls/classic", "balls/candy", "balls/lava", "balls/galaxy", "balls/rainbow"],
   },
-  { title: "Fair and offline", text: "No ads, no account, no tracking. Works completely without internet." },
+  {
+    title: "No ads, no account",
+    text: "No tracking either. The only thing that goes online is your score, for the leaderboard.",
+  },
 ];
 
 const footerLink = "text-white/85 transition-colors hover:text-sun";
