@@ -3,15 +3,15 @@
 Webseite von **Zero Studios**: ein Onepager (Next.js) unter `/` und daneben die
 Rechtsseiten des Spiels **Closer!** als statische HTML-Dateien in `public/`.
 
-- `app/page.tsx`: Onepager (Navigation, Hero, Abschnitt „Games“ mit Closer!, Footer mit Kontakt und Rechtslinks)
-- `app/layout.tsx`: Metadaten
+- `app/page.tsx`: Onepager (Hero, Abschnitt „Our games“ mit Closer!, Footer mit Kontakt und Rechtslinks)
+- `app/layout.tsx`: Metadaten, Schrift Fredoka lokal über `next/font/local`
 - `app/globals.css`: Farben und Stile (Tailwind)
 - `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`: Favicon, Home-Bildschirm-Icon
   und Vorschaubild für geteilte Links (die beiden PNGs werden beim Build erzeugt)
 - `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg`:
-  Rechtsseiten aus dem Spiel-Repo, mit eigener Schrift (Fredoka) und eigenem Stil
+  Rechtsseiten aus dem Spiel-Repo mit eigenem Stil
 
-Der Onepager nutzt die Systemschrift des Geräts und lädt keine Schrift nach.
+Fredoka liegt in `public/fonts/` und wird von der eigenen Domain ausgeliefert.
 Kein Tracking, keine Cookies, kein Cookie-Banner, keine Anfragen an fremde Server.
 
 Inhalt bewusst knapp: nur, was App Store und Google Play verlangen (Support, Kontakt,
