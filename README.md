@@ -1,21 +1,39 @@
 # zerostudios.de
 
-Webseite von **Zero Studios**: ein Onepager (Next.js) unter `/` und daneben die
-Rechtsseiten des Spiels **Closer!** als statische HTML-Dateien in `public/`.
+Webseite von **Zero Studios** (Next.js):
 
-- `app/page.tsx`: Onepager (Hero, Abschnitt „Our games“ mit Closer!, Footer mit Kontakt und Rechtslinks)
-- `app/layout.tsx`: Metadaten, Schrift Fredoka lokal über `next/font/local`
-- `app/globals.css`: Farben und Stile (Tailwind)
-- `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`: Favicon, Home-Bildschirm-Icon
-  und Vorschaubild für geteilte Links (die beiden PNGs werden beim Build erzeugt)
-- `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg`:
-  Rechtsseiten aus dem Spiel-Repo mit eigenem Stil
+- `/`: Studio-Startseite. Dunkler Rahmen, das aktuelle Spiel groß als Aufmacher,
+  darunter alle Spiele als Kacheln, Support und Footer mit Kontakt und Rechtslinks.
+- `/closer`: eigene Seite für **Closer!** im Look des Spiels.
+- `/de/…`, `/en/…`: Rechtsseiten von Closer! als statische HTML-Dateien in `public/`.
 
-Fredoka liegt in `public/fonts/` und wird von der eigenen Domain ausgeliefert.
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `app/page.tsx` | Startseite. Spiele-Liste `games` oben in der Datei |
+| `app/layout.tsx` | Metadaten der Startseite, Schrift Fredoka |
+| `app/fonts.ts` | Fredoka lokal über `next/font/local` (Logo und Closer!) |
+| `app/shared.tsx` | E-Mail, Rechtslinks, ©-Jahr, Logo-Zeichen |
+| `app/globals.css` | Farben und Stile (Tailwind) |
+| `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx` | Icons und Vorschaubild der Startseite |
+| `app/closer/` | Closer!-Seite mit eigener Grafik (`art.tsx`), Icons und Vorschaubild |
+| `public/games/closer/` | Grafiken aus dem Spiel: Himmel, Bälle, Pickups, App-Icon |
+| `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg` | Rechtsseiten aus dem Spiel-Repo mit eigenem Stil |
+
+Die Startseite nutzt die Systemschrift des Geräts, Fredoka nur für das Logo und für
+Closer!. Fredoka liegt in `public/fonts/` und wird von der eigenen Domain ausgeliefert.
 Kein Tracking, keine Cookies, kein Cookie-Banner, keine Anfragen an fremde Server.
 
 Inhalt bewusst knapp: nur, was App Store und Google Play verlangen (Support, Kontakt,
 Datenschutz) und was in Deutschland Pflicht ist (Impressum).
+
+### Neues Spiel hinzufügen
+
+1. Ordner `app/<spiel>/` mit `page.tsx` im eigenen Look anlegen, dazu `art.tsx` mit der
+   Kachel-Grafik, `icon.svg`, `apple-icon.png` und `opengraph-image.tsx` (Vorlage: `app/closer/`).
+2. Grafiken nach `public/games/<spiel>/`.
+3. Eintrag in `games` in `app/page.tsx` ergänzen, ggf. den Aufmacher oben auf das neue Spiel umstellen.
 
 ## Lokal starten
 
@@ -65,5 +83,6 @@ ganze `<span class="ph">…</span>` ersetzen.
 | `{{USTID_ZEILE}}` | Impressum (de/en) | Khaled |
 | `{{APPSTORE_URL}}` | `/de/index.html`, `/en/index.html` | nach dem Release |
 
-Sobald Closer! im App Store ist, auch auf dem Onepager den Link und das offizielle
-Apple-Badge ergänzen (siehe `TODO` in `app/page.tsx`).
+Sobald Closer! im App Store ist, auch auf `/closer` den Link und das offizielle
+Apple-Badge ergänzen (siehe `TODO` in `app/closer/page.tsx`) und auf der Startseite
+das Badge „Coming soon“ in `games` entfernen.
