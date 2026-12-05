@@ -4,13 +4,17 @@
    Tailwind soll sie nicht nach Klassennamen durchsuchen. */
 @source not "../public";
 
-/* Flache, kräftige Farben: Himmelblau, Sonnengelb, Tinte, dazu Pink als kleiner Akzent */
 @theme {
+  /* Studio-Seite: dunkler Rahmen um bunte Spielgrafik */
+  --color-night: #0d1017;
+  --color-panel: #151a24;
+  --color-mist: #9aa3b2;
+
+  /* Closer!: flache, kräftige Farben */
   --color-sky: #5ec4f2;
   --color-sun: #ffd23f;
   --color-ink: #2b2d42;
   --color-pink: #ff5d8f;
-  --color-cream: #fff6dc;
 
   --animate-drift: drift 16s ease-in-out infinite alternate;
 
@@ -24,23 +28,22 @@
   }
 }
 
+/* font-sans: Systemschrift (Tailwind-Standard). font-game: Fredoka. */
 @theme inline {
-  --font-sans: var(--font-fredoka), ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-game: var(--font-fredoka-file), ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
-  background-color: var(--color-ink);
+  background-color: var(--color-night);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  color: var(--color-ink);
+  color: #fff;
 }
 
-/* Schriftzug: weiß mit Tinten-Kontur und harter Unterkante */
+/* Schriftzug im Closer!-Stil: weiß mit Tinten-Kontur und harter Unterkante */
 .wordmark {
   color: #fff;
   -webkit-text-stroke: 0.045em var(--color-ink);
@@ -48,7 +51,7 @@ body {
   text-shadow: 0 0.07em 0 var(--color-ink);
 }
 
-/* Dicke Knöpfe mit Unterkante, sinken beim Drücken ein */
+/* Closer!: dicke Knöpfe mit Unterkante, sinken beim Drücken ein */
 .chunky {
   border: 3px solid var(--color-ink);
   border-bottom-width: 6px;
