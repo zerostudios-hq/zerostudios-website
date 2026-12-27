@@ -18,6 +18,7 @@ Webseite von **Zero Studios** (Next.js):
 | `app/globals.css` | Farben und Stile (Tailwind) |
 | `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx` | Icons und Vorschaubild der Startseite |
 | `app/closer/` | Closer!-Seite mit eigener Grafik (`art.tsx`), Icons und Vorschaubild |
+| `public/games/closer/texts/` | Texte fürs Spiel, je App-Version eine Datei. Das Spiel lädt sie beim Start. **Nie von Hand ändern, löschen oder verschieben**: kommt aus `tools/publish-texts.py` im Spiel-Repo |
 | `public/games/closer/` | Grafiken aus dem Spiel: Himmel, Bälle, Pickups, App-Icon |
 | `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg` | Rechtsseiten aus dem Spiel-Repo mit eigenem Stil |
 
