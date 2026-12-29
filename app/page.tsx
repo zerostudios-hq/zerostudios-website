@@ -63,7 +63,7 @@ export default async function Home() {
       <main>
         {/* Hero: Zero Studios wie ein Startbildschirm. Flach, keine Effekte. */}
         <section className="border-b border-white/10 px-5 sm:px-8">
-          <div className="mx-auto flex min-h-[calc(80svh-4rem)] max-w-4xl flex-col items-center justify-center py-20 text-center">
+          <div className="mx-auto flex min-h-[calc(70svh-4rem)] max-w-4xl flex-col items-center justify-center py-14 text-center">
             <span className="grid size-24 rotate-[-6deg] place-items-center rounded-[1.75rem] bg-white shadow-[0_8px_0_var(--color-sun)] sm:size-28">
               <LogoMark className="size-16 sm:size-20" />
             </span>
@@ -93,14 +93,14 @@ export default async function Home() {
         <section
           id="games"
           aria-labelledby="games-title"
-          className="mx-auto max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20"
+          className="mx-auto max-w-7xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-16"
         >
-          <h2 id="games-title" className="text-2xl font-extrabold tracking-wide uppercase sm:text-3xl">
+          <h2 id="games-title" className="text-center font-game text-4xl font-bold sm:text-5xl">
             Games
           </h2>
-          <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-6">
+          <ul className="mt-8 flex flex-wrap justify-center gap-6">
             {games.map(({ name, href, info, badge, Art }) => (
-              <li key={href}>
+              <li key={href} className="w-full max-w-72">
                 <Link href={href} className="group block">
                   <div className="relative aspect-[3/4] overflow-hidden rounded-xl ring-1 ring-white/10 transition group-hover:ring-2 group-hover:ring-sun">
                     <Art />
