@@ -20,7 +20,7 @@ Webseite von **Zero Studios** (Next.js):
 | `app/not-found.tsx`, `app/robots.ts`, `app/sitemap.ts` | 404-Seite und Angaben für Suchmaschinen |
 | `app/closer/` | Closer!-Seite, Icons und Vorschaubild. `art.tsx` zeichnet Blöcke, Kanone und Himmel als SVG, mit den Maßen und Farben aus `ArtFactory.cs` und `Palette.cs` im Spiel-Repo |
 | `public/games/closer/texts/` | Texte fürs Spiel, je App-Version eine Datei. Das Spiel lädt sie beim Start. **Nie von Hand ändern, löschen oder verschieben**: kommt aus `tools/publish-texts.py` im Spiel-Repo |
-| `public/games/closer/` | Grafiken aus dem Spiel: Kugeln, Pickups, Upgrades, Tagesregeln und der Screenshot `gameplay.webp` (Alpha) |
+| `public/games/closer/` | Grafiken aus dem Spiel: Kugeln, Pickups, Upgrades, Tagesregeln und der Screenshot `gameplay.webp` |
 | `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg` | Rechtsseiten aus dem Spiel-Repo mit eigenem Stil |
 
 Die Startseite nutzt die Systemschrift des Geräts, Fredoka nur für Logo und Überschriften.

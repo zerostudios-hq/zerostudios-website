@@ -216,7 +216,7 @@ export default async function CloserPage() {
 
             <figure className="mx-auto w-full max-w-[17rem] lg:max-w-none">
               <div className="overflow-hidden rounded-[2.75rem] border-[10px] border-[#05080f] bg-[#05080f] shadow-[0_0_0_2px_#3b4d68]">
-                {/* Echter Screenshot aus der Alpha. Neue Version: Datei gameplay.webp ersetzen. */}
+                {/* Echter Screenshot aus dem Spiel. Neue Version: Datei gameplay.webp ersetzen. */}
                 <Image
                   src="/games/closer/gameplay.webp"
                   alt="Screenshot of Closer!: the pink cannon aims at a block with the number 27, blue and yellow blocks close in from all sides"
@@ -226,9 +226,6 @@ export default async function CloserPage() {
                   className="rounded-[2.1rem]"
                 />
               </div>
-              <figcaption className="mt-4 text-center text-base text-soft/70">
-                Alpha version. Things can still change.
-              </figcaption>
             </figure>
           </div>
 
