@@ -248,7 +248,7 @@ export default async function CloserPage() {
           <div className="mx-auto max-w-6xl">
             <h2 className={sectionTitle}>Balls</h2>
             <p className="mt-5 max-w-2xl text-xl leading-relaxed text-navy">
-              20 designs to collect. Most unlock as you reach higher levels, some cost coins you earn by playing, and a
+              20 designs to collect. Half unlock as you reach higher levels, some cost coins you earn by playing, and a
               few are for sale. They only look different: every ball is the same size and hits just as hard.
             </p>
             <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-5">
