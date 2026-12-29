@@ -28,7 +28,7 @@ Fredoka liegt in `public/fonts/`. Lilita One lädt `next/font` einmal **beim Bui
 sie zu den eigenen Dateien; beim Besuch der Seite geht nichts an Google.
 Kein Tracking, keine Cookies, kein Cookie-Banner, keine Anfragen an fremde Server.
 
-**Grafik aus „GUI Pro“ (Asset Store) nicht einzeln in dieses öffentliche Repo legen.** Knöpfe und Kacheln
+**Grafik aus „GUI Pro“ (Asset Store) nicht einzeln in dieses Repo legen**, alles in `public/` ist im Netz abrufbar. Knöpfe und Kacheln
 sind deshalb in CSS nachgebaut, Screenshots vom Spiel sind in Ordnung.
 
 Inhalt der Startseite bewusst knapp: nur, was App Store und Google Play verlangen (Support, Kontakt,
@@ -91,7 +91,11 @@ Wechsel dauern. Das Zertifikat für HTTPS holt Vercel danach von selbst.
 - `https://zerostudios.de/games/closer/texts/1.0.0.json` öffnet (von dort lädt das Spiel seine Texte)
 - Testmail an `support@zerostudios.de` und `privacy@zerostudios.de` kommt an
 
-Jeder Push auf `main` wird danach automatisch veröffentlicht.
+Jeder Push auf `main` wird danach automatisch veröffentlicht. Das Repo ist privat, deshalb veröffentlicht
+Vercel nur Commits von **Mitgliedern des Vercel-Teams**. Wer hier pusht (auch die Spieltexte aus
+`tools/publish-texts.py`), braucht also ein Vercel-Konto, das mit GitHub verbunden und im Team ist.
+Jedes weitere Mitglied kostet extra. Ob neue Mitglieder von selbst dazukommen oder erst bestätigt
+werden müssen, steht in den Team-Einstellungen unter Members → „Manual Approval“.
 
 ## ⚠️ Rechtsseiten: nicht umbenennen, nicht verschieben
 
