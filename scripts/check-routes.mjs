@@ -19,7 +19,7 @@ for (const page of pages) {
     const response = await get(path);
     const html = await response.text();
     check(response.status === 200, `${path}: ${response.status} statt 200`);
-    check(html.includes(`<html lang="${locale}"`), `${path}: falsche Sprache in <html lang>`);
+    check(new RegExp(`<html[^>]* lang="${locale}"`).test(html), `${path}: falsche Sprache in <html lang>`);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     const description = html.match(/<meta name="description" content="(.*?)"/)?.[1] ?? "";
     check(title && !titles.has(locale + title), `${path}: Titel fehlt oder doppelt`);
