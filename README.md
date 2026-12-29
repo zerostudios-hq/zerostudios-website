@@ -91,11 +91,10 @@ Wechsel dauern. Das Zertifikat für HTTPS holt Vercel danach von selbst.
 - `https://zerostudios.de/games/closer/texts/1.0.0.json` öffnet (von dort lädt das Spiel seine Texte)
 - Testmail an `support@zerostudios.de` und `privacy@zerostudios.de` kommt an
 
-Jeder Push auf `main` wird danach automatisch veröffentlicht. Das Repo ist privat, deshalb veröffentlicht
-Vercel nur Commits von **Mitgliedern des Vercel-Teams**. Wer hier pusht (auch die Spieltexte aus
-`tools/publish-texts.py`), braucht also ein Vercel-Konto, das mit GitHub verbunden und im Team ist.
-Jedes weitere Mitglied kostet extra. Ob neue Mitglieder von selbst dazukommen oder erst bestätigt
-werden müssen, steht in den Team-Einstellungen unter Members → „Manual Approval“.
+Jeder Push auf `main` wird danach automatisch veröffentlicht. Das Repo ist seit 29.12.2026 bewusst **öffentlich**
+(Khaled): Bei privaten Repos veröffentlicht Vercel nur Commits von Mitgliedern des Vercel-Teams, und jedes
+weitere Mitglied kostet extra. Deshalb hier nie Zugangsdaten oder gekaufte Grafiken ablegen, auch nicht kurz:
+Die Historie bleibt sichtbar.
 
 ## ⚠️ Rechtsseiten: nicht umbenennen, nicht verschieben
 
