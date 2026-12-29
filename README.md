@@ -1,30 +1,32 @@
 # zerostudios.de
 
-Webseite von **Zero Studios** (Next.js):
+Webseite von **Zero Studios** (Next.js, React, TypeScript, Tailwind CSS). Deutsch läuft ohne Kürzel, Englisch unter `/en`:
 
-- `/`: Studio-Startseite. Dunkler Rahmen, oben ein Hero für Zero Studios,
-  darunter alle Spiele als Kacheln und der Footer mit Kontakt, Support und Rechtslinks.
-- `/closer`: eigene Seite für **Closer!**, aufgebaut wie das Hauptmenü im Spiel.
-- `/de/…`, `/en/…`: Rechtsseiten von Closer! als statische HTML-Dateien in `public/`.
+| Seite | Deutsch | Englisch |
+|---|---|---|
+| Zero Studios | `/` | `/en` |
+| Impressum | `/impressum` | `/en/imprint` |
+| Datenschutz der Webseite | `/datenschutz` | `/en/privacy` |
+| Closer! | `/closer` | `/en/closer` |
+| Support | `/closer/support` | `/en/closer/support` |
+| Datenschutz des Spiels | `/closer/datenschutz` | `/en/closer/privacy` |
+| Lizenzen | `/closer/lizenzen` | `/en/closer/licenses` |
+
+Die Liste steht in `lib/routes.ts`. Sprachumschalter, hreflang, Sitemap und der Adresstest lesen sie von dort.
 
 ## Aufbau
 
-| Datei | Inhalt |
+| Ordner | Inhalt |
 |---|---|
-| `app/page.tsx` | Startseite. Spiele-Liste `games` oben in der Datei |
-| `app/layout.tsx` | Metadaten der Startseite, Schriften |
-| `app/fonts.ts` | Fredoka (Logo, Closer!) und Lilita One (Titel und Knöpfe von Closer!) |
-| `app/shared.tsx` | E-Mail, Rechtslinks, ©-Jahr, Logo-Zeichen |
-| `app/globals.css` | Farben und Stile (Tailwind) |
-| `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx` | Icons und Vorschaubild der Startseite |
-| `app/not-found.tsx`, `app/robots.ts`, `app/sitemap.ts` | 404-Seite und Angaben für Suchmaschinen |
-| `app/closer/` | Closer!-Seite, Icons und Vorschaubild. `art.tsx` zeichnet Blöcke, Kanone und Himmel als SVG, mit den Maßen und Farben aus `ArtFactory.cs` und `Palette.cs` im Spiel-Repo |
+| `app/(de)/`, `app/(en)/en/` | Die Adressen, je Sprache ein Root-Layout. Jede `page.tsx` setzt nur Metadaten und ruft eine Komponente auf |
+| `components/` | Die Seiten selbst, einmal für beide Sprachen. `components/closer/art.tsx` zeichnet Blöcke, Kanone und Himmel als SVG, mit den Maßen und Farben aus `ArtFactory.cs` und `Palette.cs` im Spiel-Repo |
+| `content/` | Alle Texte, Deutsch und Englisch nebeneinander. `games.ts`: Liste der Spiele |
+| `lib/` | Adressen, Metadaten, Schriften |
 | `public/games/closer/texts/` | Texte fürs Spiel, je App-Version eine Datei. Das Spiel lädt sie beim Start. **Nie von Hand ändern, löschen oder verschieben**: kommt aus `tools/publish-texts.py` im Spiel-Repo |
-| `public/games/closer/` | Grafiken aus dem Spiel: Kugeln, Pickups, Upgrades, Tagesregeln und der Screenshot `gameplay.webp` |
-| `public/de/`, `public/en/`, `public/style.css`, `public/fonts/`, `public/favicon.svg` | Rechtsseiten aus dem Spiel-Repo mit eigenem Stil |
+| `public/games/closer/`, `public/icons/` | Grafiken aus dem Spiel, Icons, Vorschaubild |
 
 Die Startseite nutzt die Systemschrift des Geräts, Fredoka nur für Logo und Überschriften.
-Fredoka liegt in `public/fonts/`. Lilita One lädt `next/font` einmal **beim Build** herunter und legt
+Fredoka liegt in `assets/fonts/`. Lilita One lädt `next/font` einmal **beim Build** herunter und legt
 sie zu den eigenen Dateien; beim Besuch der Seite geht nichts an Google.
 Kein Tracking, keine Cookies, kein Cookie-Banner, keine Anfragen an fremde Server.
 
@@ -36,21 +38,21 @@ Datenschutz) und was in Deutschland Pflicht ist (Impressum).
 
 ### Neues Spiel hinzufügen
 
-1. Ordner `app/<spiel>/` mit `page.tsx` im eigenen Look anlegen, dazu `art.tsx` mit der
-   Kachel-Grafik, `icon.svg`, `apple-icon.png` und `opengraph-image.png` (Vorlage: `app/closer/`).
-2. Grafiken nach `public/games/<spiel>/`.
-3. Eintrag in `games` in `app/page.tsx` ergänzen. Die Kachel erscheint dann auf der Startseite und im Footer.
-4. Seite in `app/sitemap.ts` eintragen.
+1. Adressen in `lib/routes.ts` eintragen, Deutsch und Englisch.
+2. Seite in `components/<spiel>/` bauen, Texte nach `content/`, Grafiken nach `public/games/<spiel>/`.
+3. Je Sprache eine `page.tsx` unter `app/` anlegen (Vorlage: `closer`).
+4. Eintrag in `content/games.ts`. Die Kachel erscheint dann auf der Startseite und in der Fußzeile.
 
 ## Lokal starten
 
-Voraussetzung: Node.js 20 oder neuer.
+Voraussetzung: Node.js 22 oder neuer.
 
 ```bash
 npm install
 npm run dev        # Entwicklung: http://localhost:3000
-npm run lint
+npm run lint && npm run typecheck
 npm run build && npm run start   # Produktionsstand lokal ansehen
+npm run check:routes             # in einem zweiten Terminal: alle Seiten, Links und alten Adressen prüfen
 ```
 
 ## Veröffentlichen über Vercel
@@ -87,7 +89,7 @@ Wechsel dauern. Das Zertifikat für HTTPS holt Vercel danach von selbst.
 **4. Danach prüfen**
 
 - `https://zerostudios.de` und `https://zerostudios.de/closer` öffnen
-- `https://zerostudios.de/en/privacy.html` öffnet ohne Umleitung auf `www`
+- `npm run check:routes -- https://zerostudios.de` meldet keine Fehler
 - `https://zerostudios.de/games/closer/texts/1.0.0.json` öffnet (von dort lädt das Spiel seine Texte)
 - Testmail an `support@zerostudios.de` und `privacy@zerostudios.de` kommt an
 
@@ -96,27 +98,26 @@ Jeder Push auf `main` wird danach automatisch veröffentlicht. Das Repo ist seit
 weitere Mitglied kostet extra. Deshalb hier nie Zugangsdaten oder gekaufte Grafiken ablegen, auch nicht kurz:
 Die Historie bleibt sichtbar.
 
-## ⚠️ Rechtsseiten: nicht umbenennen, nicht verschieben
+## ⚠️ Alte Adressen: Umleitungen nie entfernen
 
-Die App Closer! verlinkt fest auf diese zehn URLs. Sie müssen **immer genau so**
-erreichbar bleiben:
+Bis Dezember 2026 waren die Rechtsseiten HTML-Dateien wie `/de/datenschutz.html`. Die App Closer! (ab Build 1) und
+App Store Connect verlinken fest darauf. Die Umleitungen in `lib/routes.ts` (`legacyRedirects`) müssen deshalb bleiben,
+solange jemand eine alte App-Version hat. `npm run check:routes` prüft sie.
 
-```
-/de/index.html  /de/impressum.html  /de/datenschutz.html  /de/support.html  /de/licenses.html
-/en/index.html  /en/imprint.html    /en/privacy.html      /en/support.html  /en/licenses.html
-```
+**Warum der Umbau (29.12.2026, Khaled):** Closer! war dreimal da, unter `/closer`, `/de` und `/en`, jedes Mal anders. Jetzt gibt
+es jede Seite einmal je Sprache. Verworfen: `/de` als eigenes Kürzel (Deutsch ist die Hauptsprache) und englische Wörter in
+deutschen Adressen (`/closer/privacy`).
 
-- Dateien in `public/de/` und `public/en/` nie umbenennen oder verschieben, keine
-  Weiterleitungen oder Rewrites darüberlegen.
-- Impressum und Datenschutz müssen **wortgleich mit den Texten in der App** bleiben.
-  Ändert sich ein Text, an beiden Stellen gleich ändern. Quelle und Ablauf:
-  `docs/website.md` im Repo `zerostudios-hq/closer`.
+## Rechtstexte
+
+Impressum, Datenschutz und Lizenzen von Closer! liest die Webseite aus der neuesten Textdatei in `public/games/closer/texts/`,
+also aus derselben Datei wie das Spiel. Sie stehen damit immer wortgleich da. Ändern: im Spiel-Repo, dann `tools/publish-texts.py`.
+Bei einer neuen App-Version den Dateinamen in `content/legal.ts` anpassen.
+
+Der Datenschutz der **Webseite** steht in `content/website-privacy.ts`. Er sagt zu, dass die Seite keine Cookies setzt und nichts im Browser
+speichert. Wer das ändert (auch eine spielbare Version unter `/closer/spielen`), ändert zuerst diesen Text.
 
 ### Nach dem Release von Closer!
 
-Platzhalter gibt es keine mehr. In `/de/index.html` und `/en/index.html` steht bis zum Release
-„Bald im App Store“, danach kommt dort der Store-Link hin (zuerst im Spiel-Repo ändern).
-
-Sobald Closer! im App Store ist, auch auf `/closer` den Link und das offizielle
-Apple-Badge ergänzen (siehe `TODO` in `app/closer/page.tsx`) und auf der Startseite
-das Badge „Coming soon“ in `games` entfernen.
+- In `components/closer/closer-page.tsx` den App-Store-Link mit offiziellem Apple-Badge statt „Bald im App Store“ einsetzen (`TODO`)
+- In `content/games.ts` `comingSoon` auf `false` setzen und die Beschreibungen in `content/` anpassen

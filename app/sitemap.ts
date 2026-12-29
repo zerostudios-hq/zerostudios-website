@@ -1,17 +1,12 @@
 import type { MetadataRoute } from "next";
-
-// Neue Spielseite: hier ergänzen.
-const paths = [
-  "/",
-  "/closer",
-  "/en/support.html",
-  "/en/privacy.html",
-  "/en/imprint.html",
-  "/de/support.html",
-  "/de/datenschutz.html",
-  "/de/impressum.html",
-];
+import { locales, routes } from "@/lib/routes";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: `https://zerostudios.de${path}` }));
+  return Object.values(routes).flatMap((route) =>
+    locales.map((locale) => ({
+      url: SITE_URL + route[locale],
+      alternates: { languages: { de: SITE_URL + route.de, en: SITE_URL + route.en } },
+    })),
+  );
 }

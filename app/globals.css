@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Die Rechtsseiten in public/ bringen ihr eigenes style.css mit.
-   Tailwind soll sie nicht nach Klassennamen durchsuchen. */
+/* Textdateien fürs Spiel: nicht nach Klassennamen durchsuchen */
 @source not "../public";
 
 @theme {
