@@ -10,6 +10,7 @@ const check = (ok, message) => ok || errors.push(message);
 const get = (path) => fetch(base + path, { redirect: "manual" });
 
 const pages = Object.values(routes);
+const titles = new Map();
 const known = new Set(pages.flatMap((page) => Object.values(page)));
 
 for (const page of pages) {
@@ -19,6 +20,15 @@ for (const page of pages) {
     const html = await response.text();
     check(response.status === 200, `${path}: ${response.status} statt 200`);
     check(html.includes(`<html lang="${locale}"`), `${path}: falsche Sprache in <html lang>`);
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="(.*?)"/)?.[1] ?? "";
+    check(title && !titles.has(locale + title), `${path}: Titel fehlt oder doppelt`);
+    titles.set(locale + title, path);
+    check(description.length >= 30 && description.length <= 165, `${path}: Beschreibung mit ${description.length} Zeichen`);
+    check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${path}: nicht genau eine <h1>`);
+    check(html.includes(`<link rel="canonical" href="https://zerostudios.de${path === "/" ? "" : path}"`), `${path}: canonical falsch`);
+    check(!/<meta name="robots" content="[^"]*noindex/.test(html), `${path}: noindex gesetzt`);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
     for (const other of locales) {
       check(new RegExp(`<a[^>]*hreflang="${other}"[^>]*href="${page[other]}"`, "i").test(html), `${path}: Sprachumschalter führt nicht auf ${page[other]}`);
     }
@@ -28,6 +38,20 @@ for (const page of pages) {
     for (const [, src] of html.matchAll(/(?:src|href)="(\/(?:icons|games|og)\/[^"]*)"/g)) {
       check((await get(src)).status === 200, `${path}: Datei fehlt ${src}`);
     }
+  }
+}
+
+// Beide Sitemaps müssen jede Seite nennen
+check((await (await get("/sitemap.xml")).text()).match(/<sitemap>/g)?.length === locales.length, "/sitemap.xml: Sprachen fehlen");
+for (const locale of locales) {
+  const xml = await (await get(`/sitemap-${locale}.xml`)).text();
+  const visible = (await (await get(routes.sitemap[locale])).text()).match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+  for (const page of pages) {
+    check(xml.includes(`<loc>https://zerostudios.de${page[locale]}</loc>`), `/sitemap-${locale}.xml: ${page[locale]} fehlt`);
+    check(visible.includes(`href="${page[locale]}"`), `${routes.sitemap[locale]}: Link auf ${page[locale]} fehlt`);
+  }
+  for (const [, path, id] of visible.matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
+    check((await (await get(path)).text()).includes(`id="${id}"`), `${routes.sitemap[locale]}: Sprungziel ${path}#${id} fehlt`);
   }
 }
 

@@ -106,6 +106,11 @@ export async function StudioShell({ locale, route, children }: { locale: Locale;
                   {t.privacy}
                 </Link>
               </li>
+              <li>
+                <Link href={routes.sitemap[locale]} className={footerLink}>
+                  {t.sitemap}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

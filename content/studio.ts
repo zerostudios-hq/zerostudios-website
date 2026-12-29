@@ -15,6 +15,7 @@ const de = {
   imprint: "Impressum",
   privacy: "Datenschutz",
   comingSoon: "Bald da",
+  sitemap: "Sitemap",
 };
 
 export const studioContent: Record<Locale, typeof de> = {
@@ -34,5 +35,6 @@ export const studioContent: Record<Locale, typeof de> = {
     imprint: "Imprint",
     privacy: "Privacy",
     comingSoon: "Coming soon",
+    sitemap: "Sitemap",
   },
 };

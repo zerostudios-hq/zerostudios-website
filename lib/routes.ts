@@ -7,6 +7,7 @@ export const routes = {
   home: { de: "/", en: "/en" },
   imprint: { de: "/impressum", en: "/en/imprint" },
   privacy: { de: "/datenschutz", en: "/en/privacy" },
+  sitemap: { de: "/sitemap", en: "/en/sitemap" },
   closer: { de: "/closer", en: "/en/closer" },
   closerSupport: { de: "/closer/support", en: "/en/closer/support" },
   closerPrivacy: { de: "/closer/datenschutz", en: "/en/closer/privacy" },

@@ -5,6 +5,7 @@ import { legalText } from "@/content/legal";
 import { supportContent } from "@/content/support";
 import type { Locale } from "@/lib/routes";
 import { EMAIL } from "@/lib/site";
+import { JsonLd } from "../json-ld";
 import { linkify, LegalText, LicenseText } from "../legal-text";
 import { CloserSubpage } from "./closer-shell";
 
@@ -12,6 +13,17 @@ export function CloserSupportPage({ locale }: { locale: Locale }) {
   const t = supportContent[locale];
   return (
     <CloserSubpage locale={locale} route="closerSupport">
+      <JsonLd
+        data={{
+          "@type": "FAQPage",
+          inLanguage: locale,
+          mainEntity: t.faq.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }}
+      />
       <h1 className="closer-title text-5xl leading-none text-balance text-white sm:text-6xl">{t.title}</h1>
       <p className="mt-6 text-xl">{t.lead}</p>
       <a
@@ -22,7 +34,7 @@ export function CloserSupportPage({ locale }: { locale: Locale }) {
       </a>
       <p className="mt-7 text-soft/80">{t.hint}</p>
 
-      <h2 className="closer-title mt-16 text-4xl leading-none text-white">{t.faqTitle}</h2>
+      <h2 id="faq" className="closer-title mt-16 scroll-mt-6 text-4xl leading-none text-white">{t.faqTitle}</h2>
       <div className="mt-8 space-y-5">
         {t.faq.map(({ question, answer }, i) => (
           <details key={question} open={i === 0} className="slab slab-navy group">

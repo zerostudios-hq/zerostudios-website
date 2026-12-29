@@ -3,6 +3,7 @@ import { legalText } from "@/content/legal";
 import { studioContent } from "@/content/studio";
 import { websitePrivacy } from "@/content/website-privacy";
 import { type Locale, routes } from "@/lib/routes";
+import { Breadcrumbs } from "./json-ld";
 import { LegalText } from "./legal-text";
 import { StudioShell } from "./studio-shell";
 
@@ -13,6 +14,7 @@ export function ImprintPage({ locale }: { locale: Locale }) {
   const { title, blocks } = legalText("imprint", locale);
   return (
     <StudioShell locale={locale} route="imprint">
+      <Breadcrumbs locale={locale} trail={[[studioContent[locale].imprint, "imprint"]]} />
       <main className={main}>
         <LegalText title={studioContent[locale].imprint} blocks={[{ type: "text", text: title }, ...blocks]} />
       </main>
@@ -24,6 +26,7 @@ export function WebsitePrivacyPage({ locale }: { locale: Locale }) {
   const { title, blocks, gameLink } = websitePrivacy[locale];
   return (
     <StudioShell locale={locale} route="privacy">
+      <Breadcrumbs locale={locale} trail={[[studioContent[locale].privacy, "privacy"]]} />
       <main className={main}>
         <LegalText title={title} blocks={blocks}>
           <Link

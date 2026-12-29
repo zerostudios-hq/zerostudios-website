@@ -3,7 +3,7 @@ import Image from "next/image";
 import { closerContent } from "@/content/closer";
 import { type Locale, routes } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
-import { JsonLd } from "../json-ld";
+import { Breadcrumbs, JsonLd } from "../json-ld";
 import { AimLine, Ball, Block, Cannon, Cloud, CloserLogo, PlayField, SkyScene } from "./art";
 import { CloserFooter, CloserHeader } from "./closer-shell";
 
@@ -66,9 +66,11 @@ export function CloserPage({ locale }: { locale: Locale }) {
           operatingSystem: "iOS",
           applicationCategory: "GameApplication",
           inLanguage: locale,
-          author: { "@type": "Organization", name: "Zero Studios", url: SITE_URL },
+          playMode: "SinglePlayer",
+          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Zero Studios", url: SITE_URL },
         }}
       />
+      <Breadcrumbs locale={locale} trail={[["Closer!", "closer"]]} />
       <main>
         {/* Hauptmenü */}
         <section className="closer-sky relative isolate overflow-hidden">

@@ -14,6 +14,11 @@ Webseite von **Zero Studios** (Next.js, React, TypeScript, Tailwind CSS). Deutsc
 
 Die Liste steht in `lib/routes.ts`. Sprachumschalter, hreflang, Sitemap und der Adresstest lesen sie von dort.
 
+Sitemaps gibt es wie bei Apple doppelt:
+
+- Für Menschen: `/sitemap` und `/en/sitemap`, Inhalt in `content/sitemap.ts`. Neue Seiten dort eintragen, der Adresstest meldet fehlende.
+- Für Suchmaschinen: `/sitemap.xml` verweist auf `/sitemap-de.xml` und `/sitemap-en.xml`, entsteht von selbst aus `lib/routes.ts`.
+
 ## Aufbau
 
 | Ordner | Inhalt |

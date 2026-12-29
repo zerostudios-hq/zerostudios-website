@@ -3,6 +3,7 @@ import Link from "next/link";
 import { closerContent } from "@/content/closer";
 import { type Locale, type RouteKey, routes } from "@/lib/routes";
 import { EMAIL, getCurrentYear } from "@/lib/site";
+import { Breadcrumbs } from "../json-ld";
 import { LanguageSwitcher } from "../language-switcher";
 import { LogoMark } from "../logo-mark";
 import { CloserLogo } from "./art";
@@ -89,6 +90,11 @@ export async function CloserFooter({ locale }: { locale: Locale }) {
                 {t.footer.imprint}
               </Link>
             </li>
+            <li>
+              <Link href={routes.sitemap[locale]} className={footerLink}>
+                Sitemap
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
@@ -98,10 +104,18 @@ export async function CloserFooter({ locale }: { locale: Locale }) {
   );
 }
 
+const subpageNames = {
+  closerSupport: "support",
+  closerPrivacy: "privacy",
+  closerLicenses: "licenses",
+} as const;
+
 /** Unterseiten von Closer!: schmale Kopfzeile, Text, Fußzeile. */
-export function CloserSubpage({ locale, route, children }: { locale: Locale; route: RouteKey; children: ReactNode }) {
+export function CloserSubpage({ locale, route, children }: { locale: Locale; route: keyof typeof subpageNames; children: ReactNode }) {
+  const name = closerContent[locale].footer[subpageNames[route]];
   return (
     <div className="flex min-h-svh flex-col bg-navy font-game font-semibold text-soft">
+      <Breadcrumbs locale={locale} trail={[["Closer!", "closer"], [name, route]]} />
       <header className="closer-sky border-b-4 border-[#0b1220]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
           <Link href={routes.closer[locale]}>

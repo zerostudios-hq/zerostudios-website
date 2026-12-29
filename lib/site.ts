@@ -46,6 +46,8 @@ export function pageMetadata({
     description,
     applicationName: "Zero Studios",
     icons,
+    // Google darf große Vorschaubilder und ganze Textauszüge zeigen
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     alternates: {
       canonical: url,
       languages: { de: routes[route].de, en: routes[route].en, "x-default": routes[route].en },

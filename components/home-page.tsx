@@ -15,12 +15,25 @@ export function HomePage({ locale }: { locale: Locale }) {
     <StudioShell locale={locale} route="home">
       <JsonLd
         data={{
-          "@type": "Organization",
-          name: "Zero Studios",
-          url: SITE_URL,
-          logo: `${SITE_URL}/icons/studio-apple.png`,
-          email: EMAIL,
-          description: t.about,
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Zero Studios",
+              url: SITE_URL,
+              logo: `${SITE_URL}/icons/studio-apple.png`,
+              email: EMAIL,
+              description: t.about,
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: "Zero Studios",
+              url: SITE_URL,
+              inLanguage: ["de", "en"],
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+          ],
         }}
       />
       <main>

@@ -3,9 +3,9 @@ import type { Locale } from "@/lib/routes";
 // Texte der Closer!-Seite. Namen von Pickups, Kugeln, Upgrades und Tagesregeln stehen wörtlich so im Spiel
 // (Tabelle in public/games/closer/texts/). Die Reihenfolge der Listen ist in beiden Sprachen gleich.
 const de = {
-  title: "Closer! – ein Spiel von Zero Studios",
+  title: "Closer! – Arcade-Spiel fürs iPhone von Zero Studios",
   description:
-    "Closer! ist ein Arcade-Spiel für einen Daumen von Zero Studios. Ziele und lass deine Kugeln zwischen den Blöcken abprallen, bevor sie dich erreichen. Bald im App Store.",
+    "Arcade-Spiel für einen Daumen: Ziele und lass deine Kugeln zwischen den Blöcken abprallen, bevor sie dich erreichen. Closer! kommt bald in den App Store.",
   by: "Ein Spiel von",
   claim: "Zielen, abprallen, überleben!",
   soon: ["Bald im", "App Store"],
@@ -85,7 +85,7 @@ const de = {
 export type CloserContent = typeof de;
 
 const en: CloserContent = {
-  title: "Closer! – a game by Zero Studios",
+  title: "Closer! – arcade game for iPhone by Zero Studios",
   description:
     "Closer! is a one-thumb arcade game by Zero Studios. Aim, and send your balls bouncing between the blocks before they reach you. Coming soon to the App Store.",
   by: "A game by",
