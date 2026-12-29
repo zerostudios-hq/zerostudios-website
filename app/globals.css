@@ -10,26 +10,23 @@
   --color-panel: #151a24;
   --color-mist: #9aa3b2;
 
-  /* Closer!: flache, kräftige Farben */
-  --color-sky: #5ec4f2;
   --color-sun: #ffd23f;
   --color-ink: #2b2d42;
   --color-pink: #ff5d8f;
 
-  --animate-drift: drift 16s ease-in-out infinite alternate;
-
-  @keyframes drift {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(32px);
-    }
-  }
+  /* Closer!: Farben der Oberfläche im Spiel */
+  --color-gold: #ffd000;
+  --color-sky: #5ec4f2;
+  --color-sky-label: #76c7ff;
+  --color-panel-blue: #27374d;
+  --color-navy: #0e233d;
+  --color-navy-deep: #0a1a30;
+  --color-soft: #dcebff;
 }
 
-/* font-sans: Systemschrift (Tailwind-Standard). font-game: Fredoka. */
+/* font-sans: Systemschrift (Tailwind-Standard). font-game: Fredoka. font-title: Lilita One (Closer!). */
 @theme inline {
+  --font-title: var(--font-lilita-file), var(--font-fredoka-file), ui-rounded, system-ui, sans-serif;
   --font-game: var(--font-fredoka-file), ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -43,36 +40,159 @@ body {
   color: #fff;
 }
 
-/* Schriftzug im Closer!-Stil: weiß mit Tinten-Kontur und harter Unterkante */
-.wordmark {
-  color: #fff;
-  -webkit-text-stroke: 0.045em var(--color-ink);
-  paint-order: stroke fill;
-  text-shadow: 0 0.07em 0 var(--color-ink);
+/* ---------- Closer!: Oberfläche wie im Spiel ---------- */
+
+/* Himmel mit Punktraster */
+.closer-sky {
+  background-color: var(--color-sky);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.2) 1.6px, transparent 2.1px),
+    linear-gradient(#5ec4f2, #c4f1e4);
+  background-size:
+    30px 30px,
+    100% 100%;
 }
 
-/* Closer!: dicke Knöpfe mit Unterkante, sinken beim Drücken ein */
-.chunky {
-  border: 3px solid var(--color-ink);
-  border-bottom-width: 6px;
+/* Lilita One mit schwarzer Kontur und harter Unterkante, für Titel und Knöpfe */
+.closer-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  -webkit-text-stroke: 0.1em #0b0d14;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 #0b0d14;
+}
+
+/* Knöpfe und Kacheln: Glanz oben, dicke Unterkante, dünner dunkler Rand */
+.slab {
+  --lip: 6px;
+  position: relative;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(var(--slab-top) 0 47%, var(--slab-bottom) 47% 100%);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.28),
+    0 0 0 2px #0b1220,
+    0 var(--lip) 0 0 var(--slab-lip),
+    0 var(--lip) 0 2px #0b1220;
+}
+
+.slab-yellow {
+  --slab-top: #ffdc34;
+  --slab-bottom: #fdb72a;
+  --slab-lip: #e07a06;
+}
+
+.slab-blue {
+  --slab-top: #0b74bd;
+  --slab-bottom: #0a61a4;
+  --slab-lip: #063c70;
+}
+
+/* Große Fläche mit Text: ohne Glanzkante */
+.slab-flat {
+  background: var(--slab-bottom);
+}
+
+.slab-navy {
+  --slab-top: #17386f;
+  --slab-bottom: #143f78;
+  --slab-lip: #0a1f45;
+  background: linear-gradient(var(--slab-top), var(--slab-bottom));
+}
+
+.slab-gray {
+  --slab-top: #5f5873;
+  --slab-bottom: #544d68;
+  --slab-lip: #37324a;
+}
+
+a.slab {
   transition:
     transform 80ms ease,
-    border-bottom-width 80ms ease,
-    filter 80ms ease;
+    box-shadow 80ms ease,
+    filter 120ms ease;
 }
 
-a.chunky:hover {
-  filter: brightness(1.06);
+a.slab:hover {
+  filter: brightness(1.08);
 }
 
-a.chunky:active {
-  transform: translateY(3px);
-  border-bottom-width: 3px;
+a.slab:active {
+  --lip: 2px;
+  transform: translateY(4px);
 }
 
-.chunky-card {
-  border: 3px solid var(--color-ink);
-  border-bottom-width: 9px;
+/* Kugeln: Kanone → Blockreihe oben → Reihe unten → … Alle Abschnitte gleich schnell. */
+.closer-shot {
+  animation: closer-shot 2.9s linear infinite;
+}
+
+@keyframes closer-shot {
+  0% {
+    transform: translate(0, 0);
+  }
+  14.9% {
+    transform: translate(110px, -93px);
+  }
+  36.2% {
+    transform: translate(267px, 40px);
+  }
+  57.4% {
+    transform: translate(424px, -93px);
+  }
+  78.7% {
+    transform: translate(581px, 40px);
+  }
+  100% {
+    transform: translate(738px, -93px);
+  }
+}
+
+/* Getroffene Blöcke: kurz weiß, Augen zu, flach gedrückt. Takt = 2,9 s / 4 Kugeln. */
+.closer-hit {
+  opacity: 0;
+  animation: closer-hit 0.725s step-end infinite;
+}
+
+.closer-calm {
+  animation: closer-calm 0.725s step-end infinite;
+}
+
+.closer-squash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: closer-squash 0.725s ease-out infinite;
+}
+
+@keyframes closer-hit {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+}
+
+@keyframes closer-calm {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+}
+
+@keyframes closer-squash {
+  0% {
+    transform: scale(1.08, 0.9);
+  }
+  22% {
+    transform: scale(0.97, 1.04);
+  }
+  42%,
+  100% {
+    transform: none;
+  }
 }
 
 :focus-visible {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fredoka } from "./fonts";
+import { fredoka, lilita } from "./fonts";
 import "./globals.css";
 
 // Favicon: app/icon.svg, Apple-Icon: app/apple-icon.tsx, Vorschaubild: app/opengraph-image.tsx.
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fredoka.variable} antialiased`}>
+    <html lang="en" className={`${fredoka.variable} ${lilita.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
