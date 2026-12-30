@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
+    "start:lan": "node scripts/serve-lan.mjs",
+    "import:game": "node scripts/import-game.mjs",
     "check:routes": "node scripts/check-routes.mjs"
   },
   "dependencies": {

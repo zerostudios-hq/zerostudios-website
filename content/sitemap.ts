@@ -45,6 +45,7 @@ export function sitemapContent(locale: Locale): { title: string; route: RouteKey
           title: w.game,
           links: [
             { label: w.overview, route: "closer" },
+            { label: closer.play.cta, route: "closerPlay" },
             { label: closer.howTo.title, route: "closer", hash: "how-to-play" },
             { label: closer.pickups.title, route: "closer", hash: "pickups" },
             { label: closer.balls.title, route: "closer", hash: "balls" },

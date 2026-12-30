@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "megabytes": 19,
+  "codeBytes": 42373142,
+  "dataBytes": 20776106,
+  "loader": "6989215d50da6a49d78cb4d205ba18a6.loader.js",
+  "data": "fb158256b752479120728fbc42fbe1d7.data.br",
+  "framework": "48dec8d7f70938bc5b53b4c9a52969bb.framework.js.br",
+  "code": "cfdefede0725daea2dc91c7125a41a06.wasm.br"
+}

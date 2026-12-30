@@ -9,6 +9,7 @@ export const routes = {
   privacy: { de: "/datenschutz", en: "/en/privacy" },
   sitemap: { de: "/sitemap", en: "/en/sitemap" },
   closer: { de: "/closer", en: "/en/closer" },
+  closerPlay: { de: "/closer/spielen", en: "/en/closer/play" },
   closerSupport: { de: "/closer/support", en: "/en/closer/support" },
   closerPrivacy: { de: "/closer/datenschutz", en: "/en/closer/privacy" },
   closerLicenses: { de: "/closer/lizenzen", en: "/en/closer/licenses" },

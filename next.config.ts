@@ -21,7 +21,19 @@ const nextConfig: NextConfig = {
     return legacyRedirects.map((redirect) => ({ ...redirect, permanent: true }));
   },
   async headers() {
+    // Dateien der Web-Version von Closer!: schon mit Brotli gepackt, Name enthält den Hash (scripts/import-game.mjs)
+    const game = (extension: string, type: string) => ({
+      source: `/games/closer/web/:file*.${extension}.br`,
+      headers: [
+        { key: "Content-Encoding", value: "br" },
+        { key: "Content-Type", value: type },
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ],
+    });
     return [
+      game("js", "application/javascript"),
+      game("wasm", "application/wasm"),
+      game("data", "application/octet-stream"),
       {
         source: "/:path*",
         headers: [

@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { closerContent } from "@/content/closer";
 import { type Locale, routes } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
@@ -62,8 +63,8 @@ export function CloserPage({ locale }: { locale: Locale }) {
           image: `${SITE_URL}/games/closer/og.png`,
           description: t.description,
           genre: "Arcade",
-          gamePlatform: "iOS",
-          operatingSystem: "iOS",
+          gamePlatform: ["iOS", "Web"],
+          operatingSystem: "iOS, Web",
           applicationCategory: "GameApplication",
           inLanguage: locale,
           playMode: "SinglePlayer",
@@ -78,7 +79,7 @@ export function CloserPage({ locale }: { locale: Locale }) {
 
           <CloserHeader locale={locale} route="closer" />
 
-          <div className="px-5 pt-6 pb-[300px] text-center sm:pt-4 lg:pb-[345px]">
+          <div className="px-5 pt-6 pb-[330px] text-center sm:pt-4 lg:pb-[375px]">
             <h1>
               <CloserLogo className="text-[clamp(5.5rem,24vw,9.5rem)]" />
             </h1>
@@ -87,6 +88,11 @@ export function CloserPage({ locale }: { locale: Locale }) {
             <p className="mt-4 inline-block rounded-lg bg-navy/75 px-4 py-2 font-title text-lg text-white">
               {t.soon[0]} <span className="text-gold">{t.soon[1]}</span>
             </p>
+            <div className="mt-5">
+              <Link href={routes.closerPlay[locale]} className="slab slab-yellow inline-block px-7 py-4">
+                <span className="closer-title text-2xl leading-none sm:text-3xl">{t.play.cta}</span>
+              </Link>
+            </div>
           </div>
         </section>
 

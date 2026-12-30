@@ -48,6 +48,19 @@ Datenschutz) und was in Deutschland Pflicht ist (Impressum).
 3. Je Sprache eine `page.tsx` unter `app/` anlegen (Vorlage: `closer`).
 4. Eintrag in `content/games.ts`. Die Kachel erscheint dann auf der Startseite und in der Fußzeile.
 
+### Neue Web-Version von Closer!
+
+Gespielt wird unter `/closer/spielen` und `/en/closer/play`. Der Bau entsteht im Spiel-Repo (`tools/build-web.sh`, dort
+`docs/web.md`), danach hier:
+
+```bash
+npm run import:game -- <Ordner des Web-Builds> <Version>
+```
+
+Das ersetzt `public/games/closer/web` und `content/closer-build.json`. Beides nie von Hand ändern: Die Dateinamen
+enthalten einen Hash, weil Browser sie ein Jahr lang behalten dürfen. Nur der fertige Bau gehört hierher, nie einzelne
+Grafiken aus dem Spiel (Asset-Store-Lizenz, das Repo ist öffentlich).
+
 ## Lokal starten
 
 Voraussetzung: Node.js 22 oder neuer.
@@ -57,6 +70,7 @@ npm install
 npm run dev        # Entwicklung: http://localhost:3000
 npm run lint && npm run typecheck
 npm run build && npm run start   # Produktionsstand lokal ansehen
+npm run start:lan                # in einem zweiten Terminal: im Heimnetz testen, zeigt die Adresse an
 npm run check:routes             # in einem zweiten Terminal: alle Seiten, Links und alten Adressen prüfen
 ```
 
