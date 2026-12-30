@@ -46,6 +46,8 @@ export function pageMetadata({
     description,
     applicationName: "Zero Studios",
     icons,
+    // Bestätigung für die Google Search Console. Muss bleiben, sonst verfällt die Bestätigung
+    verification: { google: "1oJorTeOXNXGLJcjz-gn-e-ChnzBHiPybqJV5YJiblM" },
     // Google darf große Vorschaubilder und ganze Textauszüge zeigen
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     alternates: {
